@@ -8,6 +8,7 @@
       <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
         <collectionProp name="Arguments.arguments"/>
       </elementProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
     </TestPlan>
     <hashTree>
       <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="Existing Product Load Variables">
@@ -158,7 +159,7 @@ prev.setResponseMessage(prev.getResponseMessage() + &quot; selected=${product.na
         </elementProp>
       </ThreadGroup>
       <hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="02A Login Shopper">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="02A Login Shopper" enabled="true">
           <stringProp name="HTTPSampler.path">${context}/auth/login</stringProp>
           <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
           <stringProp name="HTTPSampler.method">POST</stringProp>
@@ -175,7 +176,7 @@ prev.setResponseMessage(prev.getResponseMessage() + &quot; selected=${product.na
           </elementProp>
         </HTTPSamplerProxy>
         <hashTree/>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="02B Add Existing Product To Cart">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="02B Add Existing Product To Cart" enabled="true">
           <stringProp name="HTTPSampler.path">${context}/cart/items/${productId}</stringProp>
           <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
           <stringProp name="HTTPSampler.method">POST</stringProp>
@@ -194,12 +195,12 @@ prev.setResponseMessage(prev.getResponseMessage() + &quot; selected=${product.na
           </elementProp>
         </HTTPSamplerProxy>
         <hashTree/>
-        <SyncTimer guiclass="TestBeanGUI" testclass="SyncTimer" testname="02C Wait Until 50 Users Are Ready">
+        <SyncTimer guiclass="TestBeanGUI" testclass="SyncTimer" testname="02C Wait Until 50 Users Are Ready" enabled="true">
           <intProp name="groupSize">50</intProp>
           <longProp name="timeoutInMs">30000</longProp>
         </SyncTimer>
         <hashTree/>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="02D Checkout Same Existing Product">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="02D Checkout Same Existing Product" enabled="true">
           <stringProp name="HTTPSampler.path">${context}/cart/checkout</stringProp>
           <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
           <stringProp name="HTTPSampler.method">POST</stringProp>
@@ -231,7 +232,7 @@ synchronized (props) {
           <hashTree/>
         </hashTree>
       </hashTree>
-      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="03 Verify 50-User Existing Product Result">
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="03 Verify 50-User Existing Product Result" enabled="true">
         <intProp name="ThreadGroup.num_threads">1</intProp>
         <intProp name="ThreadGroup.ramp_time">1</intProp>
         <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
@@ -263,7 +264,7 @@ if (!(ok == expectedOk &amp;&amp; conflict == expectedConflict &amp;&amp; other 
         </JSR223Sampler>
         <hashTree/>
       </hashTree>
-      <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree">
+      <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="true">
         <boolProp name="ResultCollector.error_logging">false</boolProp>
         <objProp>
           <name>saveConfig</name>

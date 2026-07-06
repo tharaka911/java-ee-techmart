@@ -32,6 +32,12 @@ Useful command-line tools:
 - `curl` sends HTTP requests.
 - `jq` formats JSON and extracts values.
 
+Unit testing is documented separately in:
+
+```text
+doc/unit-testing-guide.md
+```
+
 On macOS, install `jq` if needed:
 
 ```bash
@@ -133,6 +139,24 @@ the same existing product, open:
 doc/techmart-register-50-users-existing-product-jmeter.jmx
 ```
 
+For the same registered-user scenario with 500 new user accounts, open:
+
+```text
+doc/techmart-register-500-users-existing-product-jmeter.jmx
+```
+
+For the same registered-user scenario with 1500 new user accounts, open:
+
+```text
+doc/techmart-register-1500-users-existing-product-jmeter.jmx
+```
+
+For the same registered-user scenario with 5000 new user accounts, open:
+
+```text
+doc/techmart-register-5000-users-existing-product-jmeter.jmx
+```
+
 Open it from JMeter with **File > Open**, then run **TechMart API Test Plan**.
 It executes this functional flow:
 
@@ -229,6 +253,31 @@ new authenticated session, so the following cart and checkout requests use that
 new user's own `JSESSIONID`. It creates real test accounts in the database. Use
 a disposable development database, or clean up the generated `jmeter...` users
 after the test if needed.
+
+The 500-user version is much heavier: it creates 500 real users, 500 sessions,
+500 carts, and then releases 500 checkout requests together. It uses a
+30-second thread ramp-up and a 180-second synchronization timeout. If your local
+GlassFish, PostgreSQL, or machine cannot handle that many threads, lower
+`concurrentUsers` and also update the synchronization timer's `groupSize` to
+the same number.
+
+The 1500-user version is an intermediate stress test. It creates 1500 real
+users, 1500 sessions, 1500 carts, and then releases 1500 checkout requests
+together. It uses a 120-second thread ramp-up and a 600-second synchronization
+timeout.
+
+The 5000-user version is a stress test. It creates 5000 real users, 5000
+sessions, 5000 carts, and then releases 5000 checkout requests together. It uses
+a 300-second thread ramp-up and a 900-second synchronization timeout. Run it only
+against a disposable development database and expect to tune JVM heap, GlassFish
+thread pools, PostgreSQL connections, and JMeter memory before it completes
+reliably.
+
+Detailed preparation and interpretation notes are available in:
+
+```text
+doc/jmeter-5000-user-stress-test-notes.md
+```
 
 ### 1. Check the current session
 
