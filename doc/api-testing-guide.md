@@ -106,6 +106,130 @@ preflight handling.
 
 Run these sections in order for a complete manual test.
 
+## JMeter quick start
+
+A ready-to-open JMeter test plan is available at:
+
+```text
+doc/techmart-api-jmeter.jmx
+```
+
+For only the concurrent order test, open:
+
+```text
+doc/techmart-concurrent-orders-jmeter.jmx
+```
+
+For a 50-user test against one existing product, open:
+
+```text
+doc/techmart-existing-product-50-users-jmeter.jmx
+```
+
+For a 50-user test that first creates 50 new user accounts and then checks out
+the same existing product, open:
+
+```text
+doc/techmart-register-50-users-existing-product-jmeter.jmx
+```
+
+Open it from JMeter with **File > Open**, then run **TechMart API Test Plan**.
+It executes this functional flow:
+
+```text
+list products -> login -> auth/me -> cart -> add item -> checkout
+-> list orders -> wait four seconds -> list orders again -> monitoring
+-> jndi -> logout
+```
+
+It also executes a concurrent checkout check:
+
+```text
+create one product with stock 1
+-> start two separate authenticated shopper sessions
+-> add that same product to both carts
+-> release both checkout requests together
+-> assert one checkout returns 200 and the other returns 409
+```
+
+Before running it, make sure GlassFish, PostgreSQL, and the TechMart deployment
+are running. The default variables in the plan are:
+
+| Variable | Value |
+| --- | --- |
+| `protocol` | `http` |
+| `server` | `localhost` |
+| `port` | `8080` |
+| `context` | `/techmart/api` |
+| `username` | `demo` |
+| `password` | `demo1234` |
+| `productId` | `1` |
+| `quantity` | `1` |
+| `concurrentUsers` | `2` |
+
+If product `1` does not exist or is out of stock, update `productId` in
+**TechMart Variables** after checking `GET /products`.
+
+The important JMeter elements are:
+
+- **HTTP Request Defaults**: stores `localhost`, port `8080`, and protocol
+  `http` once for every request.
+- **JSON Headers**: sends `Content-Type: application/json` and
+  `Accept: application/json`.
+- **HTTP Cookie Manager - keep JSESSIONID**: stores the GlassFish session cookie
+  returned by login and sends it to later cart, checkout, orders, monitoring,
+  and JNDI requests.
+
+For the login request shown in JMeter, use:
+
+```text
+Method: POST
+Path: /techmart/api/auth/login
+Body Data:
+{"username":"demo","password":"demo1234"}
+```
+
+Do not put username and password in the **Parameters** tab for this endpoint.
+Use **Body Data**, because the API expects JSON.
+
+After running the plan, open **View Results Tree** and inspect:
+
+- `C01 Create One-Unit Product`: should return `201` with a new product ID.
+- `C12 Concurrent Checkout`: there should be two samples, one with HTTP `200`
+  and one with HTTP `409`.
+- `C99 Assert One Success And One Conflict`: should be green. Its response data
+  prints the final count, for example `HTTP 200 count=1, HTTP 409 count=1`.
+
+If both `C12 Concurrent Checkout` samples return `200`, the API allowed two
+orders for one stock unit and the concurrency protection is broken. If both
+return `409`, check that `C01 Create One-Unit Product` succeeded and that both
+`C11 Add Concurrent Product To Cart` samples used the created product ID.
+
+For the existing-product 50-user plan, update `productId` in
+**Existing Product Load Variables** before running. Choose a product that is
+already in the catalog and has stock above `0`, such as the monitor, laptop, or
+keyboard from `GET /products`. The plan reads the product's starting stock, then
+starts 50 separate sessions. The expected checkout result is:
+
+```text
+HTTP 200 count = min(50, starting stock)
+HTTP 409 count = 50 - HTTP 200 count
+other errors   = 0
+```
+
+For example, if the selected product has stock `93`, all 50 checkouts should
+return `200`. If it has stock `20`, then 20 should return `200` and 30 should
+return `409`. The final sampler
+`03A Assert Expected Success And Conflict Counts` shows the expected and actual
+counts in **Response Data**.
+
+The registered-users plan works similarly, but each JMeter thread first calls
+`POST /auth/register` with a unique username and email. Registration starts a
+new authenticated session, so the following cart and checkout requests use that
+new user's own `JSESSIONID`. It creates real test accounts in the database. Use
+a disposable development database, or clean up the generated `jmeter...` users
+after the test if needed.
+
 ### 1. Check the current session
 
 ```bash
@@ -947,4 +1071,3 @@ Use this list after every deployment:
 - [ ] Metrics report queued and completed orders.
 - [ ] JNDI injected and looked-up product counts match.
 - [ ] Concurrent checkout allows only one purchase of a one-unit product.
-
