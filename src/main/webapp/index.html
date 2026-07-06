@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TechMart Enterprise Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <div>
+        <h1>TechMart</h1>
+        <p>Jakarta EE · EJB · JPA · JMS · MDB</p>
+    </div>
+    <div id="session-state"></div>
+</header>
+
+<main>
+    <section id="auth-panel">
+        <h2>Account</h2>
+        <p>Log in with <strong>demo / demo1234</strong>, or create a new account.</p>
+        <div class="two-column">
+            <form id="login-form">
+                <h3>Login</h3>
+                <label>Username <input name="username" required autocomplete="username"></label>
+                <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+                <button type="submit">Login</button>
+            </form>
+            <form id="register-form">
+                <h3>Register</h3>
+                <label>Username <input name="username" minlength="3" required autocomplete="username"></label>
+                <label>Email <input name="email" type="email" required autocomplete="email"></label>
+                <label>Password <input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+                <button type="submit">Create account</button>
+            </form>
+        </div>
+    </section>
+
+    <section>
+        <h2>Products</h2>
+        <p>This catalog is public. Login is required to use the cart and checkout.</p>
+        <div id="products" class="cards">Loading…</div>
+    </section>
+
+    <div id="protected-content" hidden>
+        <section>
+            <div class="section-heading">
+                <h2>Stateful shopping cart</h2>
+                <button id="checkout">Checkout with JMS</button>
+            </div>
+            <div id="cart">Cart is empty.</div>
+        </section>
+
+        <section>
+            <div class="section-heading">
+                <h2>Asynchronous orders</h2>
+                <button id="refresh-orders" class="secondary">Refresh</button>
+            </div>
+            <div id="orders">No orders yet.</div>
+        </section>
+
+        <section class="two-column">
+            <div>
+                <h2>Singleton metrics</h2>
+                <pre id="metrics">Loading…</pre>
+            </div>
+            <div>
+                <h2>JNDI demonstration</h2>
+                <pre id="jndi">Loading…</pre>
+            </div>
+        </section>
+    </div>
+
+    <p id="message" role="status"></p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

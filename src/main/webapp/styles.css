@@ -1,0 +1,39 @@
+:root {
+    color-scheme: light;
+    font-family: system-ui, sans-serif;
+    background: #f4f6f8;
+    color: #17202a;
+}
+
+body { margin: 0; }
+header { background: #17324d; color: white; padding: 1.5rem max(5vw, 1rem); display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+header h1, header p { margin: .2rem 0; }
+main { max-width: 1050px; margin: auto; padding: 1rem; }
+section { background: white; margin: 1rem 0; padding: 1.25rem; border-radius: 10px; }
+h2 { margin-top: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+.card { border: 1px solid #d9e0e7; border-radius: 8px; padding: 1rem; }
+.card h3 { margin-top: 0; }
+.section-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+button { border: 0; border-radius: 6px; padding: .65rem .9rem; background: #087f5b; color: white; cursor: pointer; }
+button.secondary { background: #52616f; }
+button:disabled { opacity: .55; cursor: wait; }
+form { display: grid; gap: .8rem; align-content: start; }
+form h3 { margin: 0; }
+label { display: grid; gap: .3rem; font-weight: 600; }
+input { box-sizing: border-box; width: 100%; padding: .65rem; border: 1px solid #b8c2cc; border-radius: 6px; font: inherit; }
+#session-state { display: flex; align-items: center; gap: .75rem; }
+#session-state button { background: white; color: #17324d; }
+[hidden] { display: none !important; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .55rem; text-align: left; border-bottom: 1px solid #e5e9ed; }
+.two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+pre { white-space: pre-wrap; background: #f6f8fa; padding: .75rem; overflow: auto; }
+#message { position: sticky; bottom: 1rem; background: #17202a; color: white; padding: .8rem; border-radius: 6px; display: none; }
+.order-status { display: inline-flex; align-items: center; gap: .45rem; }
+.spinner { width: .85rem; height: .85rem; border: 2px solid #b8c2cc; border-top-color: #087f5b; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 700px) {
+    header { align-items: flex-start; flex-direction: column; }
+    .two-column { grid-template-columns: 1fr; }
+}
